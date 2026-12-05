@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanu Sri — Portfolio</title>
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Montserrat:wght@700;800;900&amp;display=swap" rel="stylesheet">
+
+  <style>
+    html {
+      min-height: 100%;
+      background-color: #162147;
+      background-image: linear-gradient(155deg, #162147 0%, #1b2856 28%, #343b6b 62%, #5b537e 86%, #7c6d89 100%);
+      background-attachment: fixed;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #162147;
+      background-image: linear-gradient(155deg, #162147 0%, #1b2856 28%, #343b6b 62%, #5b537e 86%, #7c6d89 100%);
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+      color: #f4f3f6;
+    }
+
+    #constellationCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #projectModal > div {
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 640px) {
+      html,
+      body {
+        background-attachment: scroll;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Glassmorphic Card Surface matching the first page's translucent aesthetic */
+    .glass-card {
+      background: rgba(20, 30, 66, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 45px -15px rgba(10, 15, 36, 0.45);
+    }
+
+    .glass-card-elevated {
+      background: linear-gradient(145deg, rgba(27, 40, 86, 0.72) 0%, rgba(75, 77, 120, 0.48) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(216, 195, 165, 0.28);
+      box-shadow: 0 24px 50px -12px rgba(10, 15, 36, 0.55);
+    }
+
+    /* Subtle reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar matching the theme */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #141e42;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4b4d78;
+      border-radius: 9999px;
+      border: 1px solid rgba(216, 195, 165, 0.3);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8b7b92;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-bottom-32{bottom:-8rem}.-left-32{left:-8rem}.-right-32{right:-8rem}.-top-32{top:-8rem}.bottom-4{bottom:1rem}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.left-1\/3{left:33.333333%}.right-6{right:1.5rem}.top-1\/2{top:50%}.top-6{top:1.5rem}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-6{margin-left:1.5rem;margin-right:1.5rem}.mx-auto{margin-left:auto;margin-right:auto}.my-7{margin-top:1.75rem;margin-bottom:1.75rem}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-10{margin-bottom:2.5rem}.mb-14{margin-bottom:3.5rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-24{margin-top:6rem}.mt-3{margin-top:0.75rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-9{margin-top:2.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-24{height:6rem}.h-4{height:1rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-52{height:13rem}.h-6{height:1.5rem}.h-96{height:24rem}.h-\[1\.5px\]{height:1.5px}.h-\[28rem\]{height:28rem}.h-\[2px\]{height:2px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-20{width:5rem}.w-24{width:6rem}.w-4{width:1rem}.w-44{width:11rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-96{width:24rem}.w-\[28rem\]{width:28rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-3{--tw-translate-y:-0.75rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-4{--tw-translate-y:1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.animate-bounce{animation:bounce 1s infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.resize-none{resize:none}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-12{gap:3rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#d8c3a5\]\/30{border-color:rgb(216 195 165 / 0.3)}.border-\[\#d8c3a5\]\/35{border-color:rgb(216 195 165 / 0.35)}.border-\[\#d8c3a5\]\/40{border-color:rgb(216 195 165 / 0.4)}.border-emerald-400\/40{border-color:rgb(52 211 153 / 0.4)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.bg-\[\#0d142e\]\/80{background-color:rgb(13 20 46 / 0.8)}.bg-\[\#141e42\]\/95{background-color:rgb(20 30 66 / 0.95)}.bg-\[\#18244e\]{--tw-bg-opacity:1;background-color:rgb(24 36 78 / var(--tw-bg-opacity, 1))}.bg-\[\#1b2856\]\/40{background-color:rgb(27 40 86 / 0.4)}.bg-\[\#1b2856\]\/80{background-color:rgb(27 40 86 / 0.8)}.bg-\[\#4b4d78\]\/25{background-color:rgb(75 77 120 / 0.25)}.bg-\[\#8b7b92\]\/20{background-color:rgb(139 123 146 / 0.2)}.bg-\[\#d8c3a5\]{--tw-bg-opacity:1;background-color:rgb(216 195 165 / var(--tw-bg-opacity, 1))}.bg-\[\#d8c3a5\]\/80{background-color:rgb(216 195 165 / 0.8)}.bg-\[\#ececec\]{--tw-bg-opacity:1;background-color:rgb(236 236 236 / var(--tw-bg-opacity, 1))}.bg-\[\#f3f3f3\]{--tw-bg-opacity:1;background-color:rgb(243 243 243 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/60{background-color:rgb(2 44 34 / 0.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#1b2856\]{--tw-gradient-from:#1b2856 var(--tw-gradient-from-position);--tw-gradient-to:rgb(27 40 86 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#1b2856\]\/90{--tw-gradient-from:rgb(27 40 86 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(27 40 86 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#232b5c\]\/90{--tw-gradient-from:rgb(35 43 92 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(35 43 92 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#343b6b\]\/90{--tw-gradient-from:rgb(52 59 107 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(52 59 107 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#373d70\]\/80{--tw-gradient-to:rgb(55 61 112 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(55 61 112 / 0.8) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#3d4273\]{--tw-gradient-to:rgb(61 66 115 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #3d4273 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#4b4d78\]\/80{--tw-gradient-to:rgb(75 77 120 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(75 77 120 / 0.8) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#4b4d78\]\/85{--tw-gradient-to:rgb(75 77 120 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(75 77 120 / 0.85) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#59537d\]\/80{--tw-gradient-to:rgb(89 83 125 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(89 83 125 / 0.8) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#4b4d78\]\/85{--tw-gradient-to:rgb(75 77 120 / 0.85) var(--tw-gradient-to-position)}.to-\[\#5e5682\]{--tw-gradient-to:#5e5682 var(--tw-gradient-to-position)}.to-\[\#6d6285\]\/85{--tw-gradient-to:rgb(109 98 133 / 0.85) var(--tw-gradient-to-position)}.to-\[\#8b7b92\]\/85{--tw-gradient-to:rgb(139 123 146 / 0.85) var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pb-8{padding-bottom:2rem}.pl-5{padding-left:1.25rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.text-center{text-align:center}.font-display{font-family:Montserrat, sans-serif}.font-sans{font-family:Inter, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-light{font-weight:300}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.06\]{line-height:1.06}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.12em\]{letter-spacing:0.12em}.tracking-\[0\.18em\]{letter-spacing:0.18em}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-\[0\.25em\]{letter-spacing:0.25em}.tracking-\[0\.28em\]{letter-spacing:0.28em}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#1b2856\]{--tw-text-opacity:1;color:rgb(27 40 86 / var(--tw-text-opacity, 1))}.text-\[\#d8c3a5\]{--tw-text-opacity:1;color:rgb(216 195 165 / var(--tw-text-opacity, 1))}.text-\[\#f4f3f6\]{--tw-text-opacity:1;color:rgb(244 243 246 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/15{color:rgb(255 255 255 / 0.15)}.text-white\/40{color:rgb(255 255 255 / 0.4)}.text-white\/55{color:rgb(255 255 255 / 0.55)}.text-white\/60{color:rgb(255 255 255 / 0.6)}.text-white\/65{color:rgb(255 255 255 / 0.65)}.text-white\/75{color:rgb(255 255 255 / 0.75)}.text-white\/80{color:rgb(255 255 255 / 0.8)}.text-white\/85{color:rgb(255 255 255 / 0.85)}.text-white\/90{color:rgb(255 255 255 / 0.9)}.text-white\/95{color:rgb(255 255 255 / 0.95)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-white\/45::placeholder{color:rgb(255 255 255 / 0.45)}.opacity-0{opacity:0}.opacity-100{opacity:1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-4{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-white\/20{--tw-ring-color:rgb(255 255 255 / 0.2)}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-lg{--tw-backdrop-blur:blur(16px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-\[\#d8c3a5\] *::selection{--tw-bg-opacity:1;background-color:rgb(216 195 165 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#1b2856\] *::selection{--tw-text-opacity:1;color:rgb(27 40 86 / var(--tw-text-opacity, 1))}.selection\:bg-\[\#d8c3a5\]::selection{--tw-bg-opacity:1;background-color:rgb(216 195 165 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#1b2856\]::selection{--tw-text-opacity:1;color:rgb(27 40 86 / var(--tw-text-opacity, 1))}.hover\:border-\[\#d8c3a5\]\/50:hover{border-color:rgb(216 195 165 / 0.5)}.hover\:border-\[\#d8c3a5\]\/60:hover{border-color:rgb(216 195 165 / 0.6)}.hover\:bg-\[\#d8c3a5\]:hover{--tw-bg-opacity:1;background-color:rgb(216 195 165 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-white\/30:hover{background-color:rgb(255 255 255 / 0.3)}.hover\:text-\[\#141e42\]:hover{--tw-text-opacity:1;color:rgb(20 30 66 / var(--tw-text-opacity, 1))}.hover\:text-\[\#1b2856\]:hover{--tw-text-opacity:1;color:rgb(27 40 86 / var(--tw-text-opacity, 1))}.hover\:text-\[\#d8c3a5\]:hover{--tw-text-opacity:1;color:rgb(216 195 165 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-\[\#d8c3a5\]:focus{--tw-border-opacity:1;border-color:rgb(216 195 165 / var(--tw-border-opacity, 1))}.focus\:bg-white\/15:focus{background-color:rgb(255 255 255 / 0.15)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:translate-x-1{--tw-translate-x:0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-\[\#d8c3a5\]{--tw-text-opacity:1;color:rgb(216 195 165 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 640px){.sm\:inline-flex{display:inline-flex}.sm\:h-56{height:14rem}.sm\:w-56{width:14rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:p-10{padding:2.5rem}.sm\:p-6{padding:1.5rem}.sm\:px-12{padding-left:3rem;padding-right:3rem}.sm\:py-32{padding-top:8rem;padding-bottom:8rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:items-end{align-items:flex-end}.lg\:gap-16{gap:4rem}}@media (min-width: 1280px){.xl\:text-\[4\.25rem\]{font-size:4.25rem}}</style></head>
+<body class="font-sans antialiased selection:bg-[#d8c3a5] selection:text-[#1b2856] relative min-h-screen overflow-x-hidden">
+
+  <!-- Continuous Fixed Interactive Particle Constellation Canvas across all pages -->
+  <canvas id="constellationCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Subtle Ambient Radial Glows for Depth -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#4b4d78]/25 blur-3xl"></div>
+    <div class="absolute top-1/2 -right-32 w-[28rem] h-[28rem] rounded-full bg-[#8b7b92]/20 blur-3xl"></div>
+    <div class="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-[#1b2856]/40 blur-3xl"></div>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button id="backToTopBtn" type="button" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-[#d8c3a5] hover:bg-white text-[#1b2856] text-xs font-bold tracking-widest uppercase shadow-xl border border-white/30 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+    <span>Top</span>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+    </svg>
+  </button>
+
+  <!-- Toast Notification Box (Replaces alert) -->
+  <div id="toastBox" role="status" aria-live="polite" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 opacity-0 -translate-y-3 pointer-events-none">
+    <div class="px-5 py-3 rounded-full bg-[#141e42]/95 backdrop-blur-md text-white text-xs sm:text-sm font-medium shadow-2xl border border-[#d8c3a5]/40 flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-[#d8c3a5]"></span>
+      <span id="toastMessage">Profile photo updated!</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PAGE 1: FRONT / HERO SECTION
+       ===================================================================== -->
+  <header id="front" class="relative z-10 min-h-screen w-full text-white flex flex-col justify-between border-b border-white/10">
+    <!-- Top Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-12 pt-8 pb-4 flex items-center justify-between">
+      <!-- Subtle Brand Mark -->
+      <a href="#front" aria-label="Tanu Sri home" class="text-xs tracking-[0.28em] uppercase text-white/85 hover:text-white font-medium transition-colors">
+       <span class="text-[#d8c3a5]">TANU SRI</span>
+      </a>
+
+      <!-- Desktop Minimalist Slash-Separated Links -->
+      <div class="hidden md:flex items-center gap-3 text-xs tracking-[0.22em] uppercase font-medium text-white/90">
+        <a href="#front" class="hover:text-[#d8c3a5] transition-colors py-1">HOME</a>
+        <span class="text-white/40 select-none">/</span>
+        <a href="#introduction" class="hover:text-[#d8c3a5] transition-colors py-1">INTRODUCTION</a>
+        <span class="text-white/40 select-none">/</span>
+        <a href="#skills" class="hover:text-[#d8c3a5] transition-colors py-1">SKILLS</a>
+        <span class="text-white/40 select-none">/</span>
+        <a href="#projects" class="hover:text-[#d8c3a5] transition-colors py-1">PROJECTS</a>
+        <span class="text-white/40 select-none">/</span>
+        <a href="#contact" class="hover:text-[#d8c3a5] transition-colors py-1">CONTACT</a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-controls="mobileMenu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden relative z-30 mx-6 mt-2 p-5 rounded-2xl bg-[#141e42]/95 backdrop-blur-lg border border-white/15 shadow-2xl">
+      <div class="flex flex-col space-y-3 text-xs tracking-[0.22em] uppercase font-medium text-white/90">
+        <a href="#front" class="mobile-nav-link py-2 border-b border-white/10 hover:text-[#d8c3a5]">01 / FRONT</a>
+        <a href="#introduction" class="mobile-nav-link py-2 border-b border-white/10 hover:text-[#d8c3a5]">02 / INTRODUCTION</a>
+        <a href="#skills" class="mobile-nav-link py-2 border-b border-white/10 hover:text-[#d8c3a5]">03 / SKILLS</a>
+        <a href="#projects" class="mobile-nav-link py-2 border-b border-white/10 hover:text-[#d8c3a5]">04 / PROJECTS</a>
+        <a href="#contact" class="mobile-nav-link py-2 hover:text-[#d8c3a5]">05 / CONTACT</a>
+      </div>
+    </div>
+
+    <!-- Hero Center Content -->
+    <main class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 my-auto py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Typography Column -->
+        <div class="lg:col-span-7">
+                    <h1 data-editable="heroTitle" class="font-display font-black uppercase text-4xl sm:text-6xl xl:text-[4.25rem] leading-[1.06] tracking-wide text-[#f4f3f6]">
+            HELLO,<br>I’M TANU SRI
+          </h1>
+
+          <!-- Warm Gold Horizontal Accent Line -->
+          <div class="w-full max-w-md h-[1.5px] bg-[#d8c3a5]/80 my-7"></div>
+
+          <p data-editable="heroSubtitle" class="text-sm sm:text-lg tracking-[0.12em] text-white/90 font-light">
+            Student of the Department of Artificial Intelligence &amp; Data Science
+          </p>
+
+          <!-- Quick Hero Action Pills -->
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#projects" class="px-6 py-3 rounded-full bg-white text-[#1b2856] hover:bg-[#d8c3a5] hover:text-[#141e42] text-xs font-bold tracking-[0.18em] uppercase transition-all shadow-lg">
+              Explore My Work
+            </a>
+            <a href="#introduction" class="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs font-semibold tracking-[0.18em] uppercase backdrop-blur-sm transition-all">
+              Profile 
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Circular Profile Avatar Column -->
+        <div class="lg:col-span-5 flex flex-col items-center lg:items-end justify-center">
+          <div class="relative group">
+            <!-- Outer Crisp White Ring -->
+            <div class="w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-[#f3f3f3] p-1.5 shadow-2xl ring-4 ring-white/20 overflow-hidden flex items-center justify-center relative">
+              <img id="avatarImage" src="profile.jpeg" alt="Profile Portrait" class="w-full h-full object-cover rounded-full">
+              <!-- Default Clean Geometric Avatar SVG -->
+              <svg id="defaultAvatarSvg" class="w-full h-full rounded-full bg-[#ececec] hidden" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="100" fill="#efefef"></circle>
+                <circle cx="100" cy="76" r="32" fill="#b8b8b8"></circle>
+                <path d="M42 178C42 144 68 124 100 124C132 124 158 144 158 178" fill="#b8b8b8"></path>
+              </svg>
+
+              <!-- Hover Upload Overlay -->
+              <label for="avatarUpload" class="absolute inset-0 bg-[#1b2856]/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center cursor-pointer text-white text-xs font-semibold tracking-wider uppercase text-center p-4 rounded-full">
+                <svg class="w-6 h-6 mb-1.5 text-[#d8c3a5]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"></path>
+                </svg>
+                <span>Upload Photo</span>
+              </label>
+              <input id="avatarUpload" type="file" accept="image/*" class="hidden">
+            </div>
+          </div>
+          <span class="mt-3 text-[11px] tracking-[0.18em] uppercase text-white/65">
+            TANUSRI          </span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Hero Bar -->
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 pb-8 flex items-center justify-between text-xs tracking-[0.2em] text-white/80">
+      <span data-editable="heroHandle" class="font-medium">@tanusri</span>
+      <a href="#introduction" class="hidden sm:inline-flex items-center gap-2 hover:text-[#d8c3a5] transition-colors uppercase">
+        <span>Scroll Down</span>
+        <span class="animate-bounce">↓</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       PAGE 2: INTRODUCTION SECTION (Unified Cosmic Navy & Gold Editorial)
+       ===================================================================== -->
+  <section id="introduction" class="relative z-10 py-24 sm:py-32 text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-12">
+      <!-- Editorial Top Metadata Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-14 border-b border-white/15 text-[11px] sm:text-xs font-medium tracking-[0.18em] uppercase text-white/65">
+        <span class="text-[#d8c3a5]">PROFILE</span>
+              </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start reveal visible">
+        <!-- Left Column: Bold Editorial Heading + Academic Glass Card -->
+        <div class="lg:col-span-5">
+          <h2 data-editable="introHeading" class="font-display font-black text-4xl sm:text-6xl tracking-tight leading-[1.05] text-white">
+            A Little<br>About ME
+          </h2>
+          <div class="w-20 h-[2px] bg-[#d8c3a5] mt-6 mb-8"></div>
+
+          <!-- High-Contrast Cosmic Glass Card -->
+          <div class="rounded-2xl glass-card-elevated text-white p-8 relative overflow-hidden">
+            <div class="flex items-center justify-between text-xs tracking-[0.2em] uppercase text-[#d8c3a5] mb-6">
+              <span>ACADEMICS</span>
+              <span>2025 — 2029</span>
+            </div>
+            <p data-editable="introCardTitle" class="font-display font-bold text-xl sm:text-2xl leading-snug mb-3 text-white">
+              Bachelor of Technology
+            </p>
+            <p data-editable="introCardDesc" class="text-sm text-white/80 leading-relaxed">
+             Pursuing UG Engineering at Sri Manakula Vinayagar Engineering College(SMVEC)  with hands-on focus in Python,DSA &amp; ML.       </p>
+            <div class="mt-8 pt-6 border-t border-white/15 grid grid-cols-2 gap-4 text-xs">
+              <div>
+                <span class="block text-white/55 uppercase tracking-wider mb-1">Location</span>
+                <span data-editable="introLocation" class="font-semibold text-white">Puducherry,India</span>
+              </div>
+              <div>
+                <span class="block text-white/55 uppercase tracking-wider mb-1">Status</span>
+                <span data-editable="introStatus" class="font-semibold text-[#d8c3a5]">2nd Year Undergraduate</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Narrative & Highlight Pillars -->
+        <div class="lg:col-span-7 space-y-8">
+          <p data-editable="introLead" class="text-lg sm:text-2xl font-medium leading-relaxed text-[#f4f3f6]">
+            I am an Artificial Intelligence &amp; Data Science undergraduate exploring the world of engineering with a strong curiosity for design—focused on building the core skills to become a well-rounded developer. Right now, my journey is all about hands-on discovery: learning how clean interfaces are shaped, writing better code every week, and turning small ideas into working projects.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 border-t border-white/15">
+            <div class="p-6 rounded-2xl glass-card">
+              <span class="text-xs font-bold tracking-[0.2em] uppercase text-[#d8c3a5] block mb-2.5">01 • EDUCATION</span>
+              <p data-editable="introCol1" class="text-sm sm:text-base text-white/80 leading-relaxed">
+                I completed my 10th and 12th at JNV, Yanam, where residential campus life taught me self-discipline, adaptability, and how to learn independently—qualities that now drive how I explore software engineering and design in college.              </p>
+            </div>
+            <div class="p-6 rounded-2xl glass-card">
+              <span class="text-xs font-bold tracking-[0.2em] uppercase text-[#d8c3a5] block mb-2.5">02 • WHAT I'M EXPLORING</span>
+              <p data-editable="introCol2" class="text-sm sm:text-base text-white/80 leading-relaxed">
+                ~ Applied AI &amp; LLM Applications<br>
+                ~ Smart Sensors<br>
+                ~ Building AI Agents &amp; mini-projects<br>
+                ~ Web Design<br>
+              </p>
+            </div>
+          </div>
+
+          <!-- Highlight Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-4">
+            <div class="p-4 sm:p-6 rounded-2xl glass-card hover:border-[#d8c3a5]/50 transition-colors">
+              <span data-editable="stat1Num" class="font-display font-black text-2xl sm:text-4xl text-[#d8c3a5] block">TOOL-1</span>
+              <span data-editable="stat1Label" class="text-xs uppercase tracking-wider text-white/75 mt-1 block">VS CODE</span>
+            </div>
+            <div class="p-4 sm:p-6 rounded-2xl glass-card hover:border-[#d8c3a5]/50 transition-colors">
+              <span data-editable="stat2Num" class="font-display font-black text-2xl sm:text-4xl text-[#d8c3a5] block">TOOL-2</span>
+              <span data-editable="stat2Label" class="text-xs uppercase tracking-wider text-white/75 mt-1 block">CANVA</span>
+            </div>
+            <div class="p-4 sm:p-6 rounded-2xl glass-card hover:border-[#d8c3a5]/50 transition-colors">
+              <span data-editable="stat3Num" class="font-display font-black text-2xl sm:text-4xl text-[#d8c3a5] block">TOOL-3</span>
+              <span data-editable="stat3Label" class="text-xs uppercase tracking-wider text-white/75 mt-1 block">AUTOCAD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 3: SKILLS SECTION ("Personal Competencies")
+       ===================================================================== -->
+  <section id="skills" class="relative z-10 py-24 sm:py-32 text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-12">
+      <!-- Editorial Top Metadata Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-14 border-b border-white/15 text-[11px] sm:text-xs font-medium tracking-[0.18em] uppercase text-white/65">
+        <span class="text-[#d8c3a5]">CAPABILITIES</span>
+        <span>PERSONAL COMPETENCIES</span>
+            </div>
+
+      <!-- Header Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 reveal visible">
+        <div class="lg:col-span-7">
+          <h2 data-editable="skillsHeading" class="font-display font-black uppercase text-4xl sm:text-6xl tracking-tight leading-[1.05] text-[#f4f3f6]">
+            CORE<br>SKILLS
+          </h2>
+        </div>
+              </div>
+
+      <!-- 3-Column Interactive Competency Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal visible">
+        <!-- Category 1: Core Programming -->
+        <article class="rounded-2xl glass-card p-8 flex flex-col justify-between hover:border-[#d8c3a5]/50 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3 py-1 rounded-full bg-white/15 text-[#d8c3a5] border border-white/15 text-[11px] font-bold tracking-widest uppercase">01</span>
+              <svg class="w-6 h-6 text-[#d8c3a5]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"></path>
+              </svg>
+            </div>
+            <h3 data-editable="skillCat1Title" class="font-display font-extrabold text-xl mb-3 text-white">
+              Core Programming 
+            </h3>
+            <p data-editable="skillCat1Desc" class="text-sm text-white/75 mb-6 leading-relaxed">
+              Writing clean, modular logic and structuring both relational and document-oriented data stores.
+            </p>
+
+            <ul class="space-y-3 text-xs font-semibold text-white/90" aria-label="Programming skills">
+              <li>Python</li>
+              <li>SQL</li>
+              <li>Basics of C programming</li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-white/15 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-white/10 text-white/90 text-xs font-medium border border-white/15">Python</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 text-white/90 text-xs font-medium border border-white/15">SQL</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 text-white/90 text-xs font-medium border border-white/15">C</span>
+            
+          </div>
+        </div></article>
+
+        <!-- Category 2: AI & Data Science (Featured Gold-Bordered Cosmic Card) -->
+        <article class="rounded-2xl glass-card-elevated text-white p-8 flex flex-col justify-between shadow-2xl">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3 py-1 rounded-full bg-[#d8c3a5] text-[#1b2856] text-[11px] font-bold tracking-widest uppercase">02</span>
+              <svg class="w-6 h-6 text-[#d8c3a5]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"></path>
+              </svg>
+            </div>
+            <h3 data-editable="skillCat2Title" class="font-display font-extrabold text-xl mb-3 text-white">
+              AI &amp; Data Science
+            </h3>
+            <p data-editable="skillCat2Desc" class="text-sm text-white/80 mb-6 leading-relaxed">
+              Designing predictive models, exploratory data workflows, and efficient algorithmic solutions.
+            </p>
+
+            <ul class="space-y-3 text-xs font-semibold text-white/95" aria-label="AI and data science skills">
+              <li>Machine Learning Fundamentals</li>
+              <li>Data Structures &amp; Algorithms</li>
+              <li>Pandas</li>
+              <li>NumPy</li>
+              <li>Data Visualization</li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-white/15 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-medium border border-[#d8c3a5]/30">Machine Learning</span>
+            <span class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-medium border border-[#d8c3a5]/30">DSA</span>
+            <span class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-medium border border-[#d8c3a5]/30">Pandas &amp; NUMPY</span>
+            <span class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-medium border border-[#d8c3a5]/30">VISUALIZATION</span>
+          </div>
+        </article>
+
+        <!-- Category 3: Web & Hardware Prototyping -->
+        <article class="rounded-2xl glass-card p-8 flex flex-col justify-between hover:border-[#d8c3a5]/50 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3 py-1 rounded-full bg-white/15 text-[#d8c3a5] border border-white/15 text-[11px] font-bold tracking-widest uppercase">03</span>
+              <svg class="w-6 h-6 text-[#d8c3a5]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25z"></path>
+              </svg>
+            </div>
+            <h3 data-editable="skillCat3Title" class="font-display font-extrabold text-xl mb-3 text-white">
+              Web &amp; Hardware Prototyping
+            </h3>
+            <p data-editable="skillCat3Desc" class="text-sm text-white/75 mb-6 leading-relaxed">
+              Building responsive front-end web experiences and sensor-driven Arduino IoT circuits.
+            </p>
+
+            <ul class="space-y-3 text-xs font-semibold text-white/90" aria-label="Web and hardware skills">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Arduino UNO &amp; sensors</li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-white/15 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-white/10 text-white/90 text-xs font-medium border border-white/15">HTML</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 text-white/90 text-xs font-medium border border-white/15">CSS</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 text-white/90 text-xs font-medium border border-white/15">JAVASCRIPT</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 text-white/90 text-xs font-medium border border-white/15">Arduino UNO</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 4: PROJECTS SECTION (Cosmic Glass Gallery with Filter & Modal)
+       ===================================================================== -->
+  <section id="projects" class="relative z-10 py-24 sm:py-32 text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-12">
+      <!-- Editorial Top Metadata Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-14 border-b border-white/15 text-[11px] sm:text-xs font-medium tracking-[0.18em] uppercase text-white/65">
+        <span class="text-[#d8c3a5]">WORKS</span>
+        <span>CASE STUDIES &amp; PROTOTYPES</span>
+        <span>2025 — 2026</span>
+      </div>
+
+      <!-- Heading & Category Filters -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14 reveal visible">
+        <div>
+          <h2 data-editable="projectsHeading" class="font-display font-black uppercase text-4xl sm:text-6xl tracking-tight leading-[1.05] text-[#f4f3f6]">
+            Projects
+          </h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div role="group" aria-label="Project Categories" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn active px-5 py-2.5 rounded-full bg-white text-[#1b2856] text-xs font-bold tracking-wider uppercase transition-all shadow-md">
+            All (04)
+          </button>
+          <button type="button" data-filter="ai" aria-pressed="false" class="filter-btn px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold tracking-wider uppercase backdrop-blur-sm transition-all">
+            AI &amp; ML
+          </button>
+          <button type="button" data-filter="iot" aria-pressed="false" class="filter-btn px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold tracking-wider uppercase backdrop-blur-sm transition-all">
+            Hardware / IoT
+          </button>
+          <button type="button" data-filter="web" aria-pressed="false" class="filter-btn px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold tracking-wider uppercase backdrop-blur-sm transition-all">
+            Web
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal visible">
+        <!-- Project 01 -->
+        <article data-category="ai iot" data-project-id="0" role="button" tabindex="0" aria-haspopup="dialog" class="project-card group cursor-pointer rounded-2xl glass-card hover:border-[#d8c3a5]/60 overflow-hidden transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <!-- Duotone Cosmic Banner Header -->
+            <div class="h-52 bg-gradient-to-br from-[#1b2856]/90 via-[#373d70]/80 to-[#4b4d78]/85 p-8 flex flex-col justify-between text-white relative overflow-hidden border-b border-white/10">
+              <div class="flex items-center justify-between z-10">
+                <span class="font-display font-black text-3xl text-[#d8c3a5]">01</span>
+                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/15 text-[11px] font-semibold tracking-widest uppercase">
+                  AI • IoT
+                </span>
+              </div>
+              <svg class="w-24 h-24 text-white/15 absolute right-6 bottom-4 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"></path>
+              </svg>
+              <div class="z-10">
+                <span class="text-xs tracking-[0.2em] uppercase text-[#d8c3a5]">COMPUTER VISION &amp; SENSORS</span>
+              </div>
+            </div>
+
+            <div class="p-8">
+              <h3 data-editable="proj1Title" class="font-display font-extrabold text-2xl text-white group-hover:text-[#d8c3a5] transition-colors mb-3">
+                Automated Pet Detector &amp; Feeder
+              </h3>
+              <p data-editable="proj1Desc" class="text-sm sm:text-base text-white/75 leading-relaxed mb-4">
+                Smart feeding system combining ultrasonic proximity sensing with computer vision image detection to identify pets and dispense scheduled, portion-controlled meals automatically.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-8 pb-8 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90">Python</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90">OpenCV</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90">Ultrasonic</span>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#d8c3a5] group-hover:translate-x-1 transition-transform">
+              Details →
+            </span>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article data-category="iot" data-project-id="1" role="button" tabindex="0" aria-haspopup="dialog" class="project-card group cursor-pointer rounded-2xl glass-card hover:border-[#d8c3a5]/60 overflow-hidden transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="h-52 bg-gradient-to-br from-[#232b5c]/90 via-[#4b4d78]/80 to-[#6d6285]/85 p-8 flex flex-col justify-between text-white relative overflow-hidden border-b border-white/10">
+              <div class="flex items-center justify-between z-10">
+                <span class="font-display font-black text-3xl text-[#d8c3a5]">02</span>
+                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/15 text-[11px] font-semibold tracking-widest uppercase">
+                  Hardware / IoT
+                </span>
+              </div>
+              <svg class="w-24 h-24 text-white/15 absolute right-6 bottom-4 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.348 14.651a3.75 3.75 0 010-5.303m5.304 0a3.75 3.75 0 010 5.303m-7.425 2.122a6.75 6.75 0 010-9.546m9.546 0a6.75 6.75 0 010 9.546M5.106 18.894c-3.808-3.808-3.808-9.98 0-13.789m13.788 0c3.808 3.808 3.808 9.981 0 13.79M12 12h.008v.007H12V12z"></path>
+              </svg>
+              <div class="z-10">
+                <span class="text-xs tracking-[0.2em] uppercase text-[#d8c3a5]">EMBEDDED CIRCUIT &amp; SIMULATION</span>
+              </div>
+            </div>
+
+            <div class="p-8">
+              <h3 data-editable="proj2Title" class="font-display font-extrabold text-2xl text-white group-hover:text-[#d8c3a5] transition-colors mb-3">
+                IR Bird Motion Detection &amp; Alert System
+              </h3>
+              <p data-editable="proj2Desc" class="text-sm sm:text-base text-white/75 leading-relaxed mb-4">
+                Real-time agricultural and rooftop protection prototype built on Arduino UNO, utilizing infrared motion sensors and acoustic buzzer alerts simulated and validated in Tinkercad.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-8 pb-8 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90">Arduino UNO</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90">IR Sensors</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90">Embedded C</span>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#d8c3a5] group-hover:translate-x-1 transition-transform">
+              Details →
+            </span>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article data-category="ai" data-project-id="2" role="button" tabindex="0" aria-haspopup="dialog" class="project-card group cursor-pointer rounded-2xl glass-card hover:border-[#d8c3a5]/60 overflow-hidden transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="h-52 bg-gradient-to-br from-[#343b6b]/90 via-[#59537d]/80 to-[#8b7b92]/85 p-8 flex flex-col justify-between text-white relative overflow-hidden border-b border-white/10">
+              <div class="flex items-center justify-between z-10">
+                <span class="font-display font-black text-3xl text-[#d8c3a5]">03</span>
+                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/15 text-[11px] font-semibold tracking-widest uppercase">
+                  AI &amp; ML
+                </span>
+              </div>
+              <svg class="w-24 h-24 text-white/15 absolute right-6 bottom-4 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"></path>
+              </svg>
+              <div class="z-10">
+                <span class="text-xs tracking-[0.2em] uppercase text-[#d8c3a5]">EXPLORATORY DATA ANALYTICS</span>
+              </div>
+            </div>
+
+            <div class="p-8">
+              <h3 data-editable="proj3Title" class="font-display font-extrabold text-2xl text-white group-hover:text-[#d8c3a5] transition-colors mb-3">
+                Personal AI &amp; Data Science Analytics Dashboard
+              </h3>
+              <p data-editable="proj3Desc" class="text-sm sm:text-base text-white/75 leading-relaxed mb-4">
+                Interactive statistical profiling and visualization suite built with Python and Pandas to clean raw CSV/SQL datasets, uncover correlations, and render dynamic visual insights.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-8 pb-8 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90">Python</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90">Pandas</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90">SQL</span>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#d8c3a5] group-hover:translate-x-1 transition-transform">
+              Details →
+            </span>
+          </div>
+        </article>
+
+        <!-- Project 04 -->
+        <article data-category="web" data-project-id="3" role="button" tabindex="0" aria-haspopup="dialog" class="project-card group cursor-pointer rounded-2xl glass-card hover:border-[#d8c3a5]/60 overflow-hidden transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="h-52 bg-gradient-to-br from-[#1b2856]/90 via-[#4b4d78]/85 to-[#8b7b92]/85 p-8 flex flex-col justify-between text-white relative overflow-hidden border-b border-white/10">
+              <div class="flex items-center justify-between z-10">
+                <span class="font-display font-black text-3xl text-[#d8c3a5]">04</span>
+                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/15 text-[11px] font-semibold tracking-widest uppercase">
+                  Web Design
+                </span>
+              </div>
+              <svg class="w-24 h-24 text-white/15 absolute right-6 bottom-4 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z"></path>
+              </svg>
+              <div class="z-10">
+                <span class="text-xs tracking-[0.2em] uppercase text-[#d8c3a5]">COSMIC UI &amp; CANVAS GRAPHICS</span>
+              </div>
+            </div>
+
+            <div class="p-8">
+              <h3 data-editable="proj4Title" class="font-display font-extrabold text-2xl text-white group-hover:text-[#d8c3a5] transition-colors mb-3">
+                Responsive Cosmic Portfolio Web Experience
+              </h3>
+              <p data-editable="proj4Desc" class="text-sm sm:text-base text-white/75 leading-relaxed mb-4">
+                Single-page portfolio uniting an interactive HTML5 Canvas constellation mesh with cosmic navy-to-mauve glassmorphism, optional saved profile photo, and responsive layout grids.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-8 pb-8 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90">HTML5</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90">Tailwind CSS</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90">Canvas API</span>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#d8c3a5] group-hover:translate-x-1 transition-transform">
+              Details →
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 5: CONTACT SECTION & FOOTER ("Connect with me")
+       ===================================================================== -->
+  <section id="contact" class="relative z-10 py-24 sm:py-32 text-white">
+    <div class="max-w-7xl mx-auto px-6 sm:px-12">
+      <!-- Editorial Top Metadata Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-14 border-b border-white/15 text-[11px] sm:text-xs font-medium tracking-[0.18em] uppercase text-white/65">
+        <span class="text-[#d8c3a5]">INQUIRIES</span>
+        <span>OPPORTUNITIES</span>
+        <span data-editable="contactHandle">@tanusri</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start reveal visible">
+        <!-- Left Column: Bold "Connect with me" & Direct Info -->
+        <div class="lg:col-span-5">
+          <h2 data-editable="contactHeading" class="font-display font-black uppercase text-4xl sm:text-6xl tracking-tight leading-[1.05] text-[#f4f3f6] mb-6">
+            Connect<br>with me
+          </h2>
+          <div class="w-20 h-[2px] bg-[#d8c3a5] mb-6"></div>
+          <p data-editable="contactSubtext" class="text-sm sm:text-base text-white/80 leading-relaxed mb-10">
+            Have an AI/Data Science project, internship opportunity, or creative collaboration in mind? Send a message directly or reach out through my channels below.
+          </p>
+
+          <!-- Direct Contact Details -->
+          <div class="space-y-4 text-sm">
+            <div class="flex items-center gap-4 p-4 rounded-2xl glass-card">
+              <div class="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[#d8c3a5] shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"></path>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <span class="block text-[11px] uppercase tracking-widest text-white/55">Email</span>
+                <a id="contactEmailText" data-editable="contactEmail" href="mailto:tanusri1182114@gmail.com" class="font-medium text-white hover:text-[#d8c3a5] truncate block">tanusri1182114@gmail.com</a>
+              </div>
+              <button type="button" id="copyEmailBtn" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#d8c3a5] hover:text-[#1b2856] text-xs font-semibold text-[#d8c3a5] border border-white/15 transition-colors">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 rounded-2xl glass-card">
+              <div class="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[#d8c3a5] shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-[11px] uppercase tracking-widest text-white/55">GITHUB</span>
+                <a data-editable="contactSocial" href="https://github.com/tanusri08" target="_blank" rel="noopener noreferrer" class="font-medium text-white hover:text-[#d8c3a5] break-all">github.com/tanusri08</a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 rounded-2xl glass-card">
+              <div class="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[#d8c3a5] shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-[11px] uppercase tracking-widest text-white/55">LinkedIn</span>
+                <a data-editable="contactLocation" href="https://www.linkedin.com/in/tanu-sri-8v/" target="_blank" rel="noopener noreferrer" class="font-medium text-white hover:text-[#d8c3a5] break-all">linkedin.com/in/tanu-sri-8v</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Glass Contact Form -->
+        <div class="lg:col-span-7">
+          <form id="contactForm" class="rounded-2xl glass-card-elevated text-white p-8 sm:p-10 space-y-6">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4">
+              <h3 class="font-display font-extrabold text-xl text-white">Send a Message</h3>
+              <span class="text-xs font-semibold uppercase tracking-widest text-[#d8c3a5]">Direct Inquiry</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="senderName" class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">
+                  Your Name
+                </label>
+                <input id="senderName" name="name" type="text" required="" placeholder="Alex Morgan" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/45 focus:border-[#d8c3a5] focus:bg-white/15 focus:outline-none text-sm transition-colors">
+              </div>
+              <div>
+                <label for="senderEmail" class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">
+                  Email Address
+                </label>
+                <input id="senderEmail" name="email" type="email" required="" placeholder="alex@example.com" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/45 focus:border-[#d8c3a5] focus:bg-white/15 focus:outline-none text-sm transition-colors">
+              </div>
+            </div>
+
+            <div>
+              <label for="senderMessage" class="block text-xs font-bold uppercase tracking-wider text-white/80 mb-2">
+                Message
+              </label>
+              <textarea id="senderMessage" name="message" rows="4" required="" placeholder="Tell me about your project, role, or idea..." class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/45 focus:border-[#d8c3a5] focus:bg-white/15 focus:outline-none text-sm transition-colors resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <button type="submit" class="px-8 py-3.5 rounded-full bg-white hover:bg-[#d8c3a5] text-[#1b2856] text-xs font-bold tracking-[0.2em] uppercase transition-all shadow-lg">
+                Send Message →
+              </button>
+              <span class="text-xs text-white/60">Typically replies within 24 hours</span>
+            </div>
+
+            <!-- Inline Form Confirmation Box -->
+            <div id="formConfirmation" role="status" aria-live="polite" class="hidden p-4 rounded-xl bg-emerald-950/60 border border-emerald-400/40 text-emerald-100 text-sm">
+              <p class="font-semibold text-[#d8c3a5]">Your email app should open with your message ready to send.</p>
+              <p id="confirmationSummary" class="text-xs text-white/85 mt-1"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer with Inline Back to Top Option -->
+      <footer class="mt-24 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65">
+        <div class="flex items-center gap-6">
+          <a href="#front" class="hover:text-[#d8c3a5] transition-colors uppercase tracking-widest">ALWAYS LEARNING, DESIGNING AND BUILDING</a>
+          <span>&copy; <span id="currentYear"></span></span>
+        </div>
+
+        <a href="#front" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#d8c3a5] hover:text-[#1b2856] text-white border border-white/15 font-semibold tracking-widest uppercase transition-all">
+          <span>Back to Top</span>
+          <span>↑</span>
+        </a>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PROJECT DETAILS MODAL (Matched to Cosmic Navy & Gold Theme)
+       ===================================================================== -->
+  <div id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle" tabindex="-1" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#0d142e]/80 backdrop-blur-md">
+    <div class="bg-[#18244e] border border-[#d8c3a5]/35 text-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden">
+      <!-- Modal Top Banner -->
+      <div id="modalHeaderBanner" class="p-8 bg-gradient-to-r from-[#1b2856] via-[#3d4273] to-[#5e5682] text-white flex items-start justify-between gap-4 border-b border-white/15">
+        <div>
+          <span id="modalIndex" class="text-xs font-bold tracking-[0.25em] uppercase text-[#d8c3a5] block mb-2">PROJECT 01</span>
+          <h3 id="modalTitle" class="font-display font-black text-2xl sm:text-3xl leading-tight">Project Title</h3>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close modal" class="p-2 rounded-full bg-white/15 hover:bg-white/30 text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-8 space-y-6">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-[#d8c3a5] mb-2">Overview</h4>
+          <p id="modalOverview" class="text-sm sm:text-base text-white/85 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-[#d8c3a5] mb-2">Key Highlights &amp; Architecture</h4>
+          <ul id="modalHighlights" class="space-y-2 text-sm text-white/85 list-disc pl-5"></ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-[#d8c3a5] mb-2">Technologies Used</h4>
+          <div id="modalTags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="pt-4 border-t border-white/15 flex justify-end">
+          <button id="modalDoneBtn" type="button" class="px-6 py-2.5 rounded-full bg-white hover:bg-[#d8c3a5] text-[#1b2856] text-xs font-bold tracking-widest uppercase transition-colors">
+            Close Preview
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: CANVAS CONSTELLATION, INLINE EDITOR, FILTERS, MODAL & SCROLL
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. UTILITY: TOAST NOTIFICATION
+         ------------------------------------------------------------------- */
+      const toastBox = document.getElementById('toastBox');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBox.classList.remove('opacity-0', '-translate-y-3', 'pointer-events-none');
+        toastBox.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBox.classList.add('opacity-0', '-translate-y-3', 'pointer-events-none');
+          toastBox.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      /* -------------------------------------------------------------------
+         2. CONTINUOUS INTERACTIVE CONSTELLATION MESH ACROSS FULL VIEWPORT
+         ------------------------------------------------------------------- */
+      const canvas = document.getElementById('constellationCanvas');
+      const ctx = canvas && canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      const mouse = { x: null, y: null, radius: 150 };
+
+      function resizeCanvas() {
+        if (!canvas || !ctx) return;
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        initParticles();
+      }
+
+      function initParticles() {
+        particles = [];
+        const count = width < 640 ? 38 : 68;
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            size: Math.random() * 1.8 + 1.0
+          });
+        }
+      }
+
+      function animateConstellation() {
+        if (!canvas || !ctx) return;
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          // Wrap / bounce smoothly within full viewport
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          // Mouse repulsion interaction
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = mouse.x - p.x;
+            const dy = mouse.y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < mouse.radius && dist > 0) {
+              p.x -= (dx / dist) * 0.75;
+              p.y -= (dy / dist) * 0.75;
+            }
+          }
+
+          // Draw vertex dot
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+          ctx.fill();
+
+          // Draw mesh triangles & edges
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            const maxDist = width < 640 ? 105 : 145;
+
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * 0.2;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.75;
+              ctx.stroke();
+
+              // Subtle translucent facet fill on close triplets
+              if (j + 1 < particles.length) {
+                const p3 = particles[j + 1];
+                const d23 = Math.hypot(p2.x - p3.x, p2.y - p3.y);
+                const d13 = Math.hypot(p.x - p3.x, p.y - p3.y);
+                if (d23 < maxDist * 0.85 && d13 < maxDist * 0.85) {
+                  ctx.beginPath();
+                  ctx.moveTo(p.x, p.y);
+                  ctx.lineTo(p2.x, p2.y);
+                  ctx.lineTo(p3.x, p3.y);
+                  ctx.closePath();
+                  ctx.fillStyle = `rgba(216, 195, 165, ${(alpha * 0.12).toFixed(3)})`;
+                  ctx.fill();
+                }
+              }
+            }
+          }
+        }
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          requestAnimationFrame(animateConstellation);
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+      window.addEventListener('resize', resizeCanvas);
+
+      /* -------------------------------------------------------------------
+         3. MOBILE NAVIGATION & SMOOTH SCROLLING
+         ------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        mobileMenu.classList.toggle('hidden', isExpanded);
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      mobileMenu.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          mobileMenuBtn.focus();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         4. FLOATING BACK-TO-TOP BUTTON & SCROLL REVEAL
+         ------------------------------------------------------------------- */
+      const backToTopBtn = document.getElementById('backToTopBtn');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 420) {
+          backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+          backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+        } else {
+          backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+          backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+        }
+      });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      /* -------------------------------------------------------------------
+         5. PROFILE PHOTO UPLOAD & PERSISTENCE
+         ------------------------------------------------------------------- */
+      const avatarUpload = document.getElementById('avatarUpload');
+      const avatarImage = document.getElementById('avatarImage');
+      const defaultAvatarSvg = document.getElementById('defaultAvatarSvg');
+
+      avatarUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('Choose a valid image file.');
+          avatarUpload.value = '';
+          return;
+        }
+        if (file.size > 2 * 1024 * 1024) {
+          showToast('Choose an image smaller than 2 MB.');
+          avatarUpload.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          if (typeof reader.result !== 'string') {
+            showToast('The selected image could not be read.');
+            return;
+          }
+          avatarImage.src = reader.result;
+          avatarImage.classList.remove('hidden');
+          defaultAvatarSvg.classList.add('hidden');
+          try {
+            localStorage.setItem('portfolio_avatar', reader.result);
+          } catch (err) {
+            showToast('Photo preview updated, but it could not be saved in this browser.');
+            return;
+          }
+          showToast('Profile photo updated!');
+        };
+        reader.onerror = () => showToast('The selected image could not be read.');
+        reader.readAsDataURL(file);
+      });
+
+      /* -------------------------------------------------------------------
+         6. LOAD PREVIOUSLY SAVED PORTFOLIO CONTENT
+         ------------------------------------------------------------------- */
+      const editableEls = document.querySelectorAll('[data-editable]');
+      function loadSavedEdits() {
+        try {
+          const saved = JSON.parse(localStorage.getItem('portfolio_edits') || '{}');
+          editableEls.forEach((el) => {
+            const key = el.getAttribute('data-editable');
+            if (typeof saved[key] === 'string') el.innerHTML = saved[key];
+          });
+          const savedAvatar = localStorage.getItem('portfolio_avatar');
+          if (savedAvatar) {
+            avatarImage.src = savedAvatar;
+            avatarImage.classList.remove('hidden');
+            defaultAvatarSvg.classList.add('hidden');
+          }
+        } catch (err) {
+          showToast('Saved portfolio settings could not be loaded.');
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         7. PROJECTS FILTERING & DETAILS MODAL
+         ------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-white', 'text-[#1b2856]', 'font-bold', 'shadow-md');
+            b.classList.add('bg-white/10', 'text-white', 'border', 'border-white/20');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.remove('bg-white/10', 'text-white', 'border', 'border-white/20');
+          btn.classList.add('bg-white', 'text-[#1b2856]', 'font-bold', 'shadow-md');
+          btn.setAttribute('aria-pressed', 'true');
+
+          projectCards.forEach((card) => {
+            const categories = card.getAttribute('data-category').split(' ');
+            if (filter === 'all' || categories.includes(filter)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      const projectDetailsData = [
+        {
+          index: 'PROJECT 01',
+          title: 'Automated Pet Detector & Feeder',
+          overview:
+            'An intelligent pet care solution integrating ultrasonic distance measurement with computer vision image classification to verify pet presence before actuating a scheduled food dispenser.',
+          highlights: [
+            'Dual-stage verification prevents false triggers and overfeeding.',
+            'Python & OpenCV vision pipeline distinguishes registered pets in real time.',
+            'Modular dispensing schedule with portion tracking logs.'
+          ],
+          tags: ['Python', 'OpenCV', 'Ultrasonic Sensors', 'Computer Vision', 'IoT']
+        },
+        {
+          index: 'PROJECT 02',
+          title: 'IR Bird Motion Detection & Alert System',
+          overview:
+            'A low-power embedded protection prototype designed around Arduino UNO, infrared proximity sensors, and a piezo buzzer to detect avian intrusion and emit non-harmful deterrent alerts.',
+          highlights: [
+            'Full circuit schematic and firmware tested in Tinkercad simulation.',
+            'Sub-second IR interrupt response with configurable alert frequencies.',
+            'Designed for balconies, gardens, and small-scale crop protection.'
+          ],
+          tags: ['Arduino UNO', 'IR Motion Sensors', 'Embedded C', 'Buzzer Circuit', 'Tinkercad']
+        },
+        {
+          index: 'PROJECT 03',
+          title: 'Personal AI & Data Science Analytics Dashboard',
+          overview:
+            'A data exploration and visualization toolkit engineered in Python to ingest multi-format datasets, handle missing values, compute statistical summaries, and generate interactive charts.',
+          highlights: [
+            'Automated data cleaning and anomaly detection using Pandas & NumPy.',
+            'SQL query integration for structured dataset slicing.',
+            'Clear visual storytelling tailored for rapid exploratory analysis.'
+          ],
+          tags: ['Python', 'Pandas', 'NumPy', 'SQL', 'Data Visualization']
+        },
+        {
+          index: 'PROJECT 04',
+          title: 'Responsive Cosmic Portfolio Web Experience',
+          overview:
+            'A single-page portfolio with an interactive constellation canvas, glassmorphic sections, gold editorial accents, and an optional profile photo saved in the browser.',
+          highlights: [
+            'Custom HTML5 Canvas particle network with real-time cursor interaction.',
+            'Optional profile photo customization saved in browser storage.',
+            'Fully adaptive mobile-first layout with smooth section navigation.'
+          ],
+          tags: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Canvas API', 'Cosmic Glass UI']
+        }
+      ];
+
+      const projectModal = document.getElementById('projectModal');
+      const modalIndex = document.getElementById('modalIndex');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalOverview = document.getElementById('modalOverview');
+      const modalHighlights = document.getElementById('modalHighlights');
+      const modalTags = document.getElementById('modalTags');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalDoneBtn = document.getElementById('modalDoneBtn');
+      let lastFocusedProject = null;
+      let previousBodyOverflow = '';
+
+      function openProjectModal(idx) {
+        const item = projectDetailsData[idx];
+        if (!item) return;
+
+        lastFocusedProject = document.activeElement;
+        modalIndex.textContent = item.index;
+        modalTitle.textContent = item.title;
+        modalOverview.textContent = item.overview;
+
+        modalHighlights.replaceChildren();
+        item.highlights.forEach((point) => {
+          const itemElement = document.createElement('li');
+          itemElement.textContent = point;
+          modalHighlights.appendChild(itemElement);
+        });
+
+        modalTags.replaceChildren();
+        item.tags.forEach((tag) => {
+          const tagElement = document.createElement('span');
+          tagElement.className = 'px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90';
+          tagElement.textContent = tag;
+          modalTags.appendChild(tagElement);
+        });
+
+        projectModal.classList.remove('hidden');
+        projectModal.classList.add('flex');
+        projectModal.setAttribute('aria-hidden', 'false');
+        previousBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        closeModalBtn.focus();
+      }
+
+      function closeProjectModal() {
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+        projectModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = previousBodyOverflow;
+        if (lastFocusedProject instanceof HTMLElement) lastFocusedProject.focus();
+      }
+
+      projectCards.forEach((card) => {
+        const openCard = () => {
+          const id = parseInt(card.getAttribute('data-project-id'), 10);
+          openProjectModal(id);
+        };
+        card.addEventListener('click', openCard);
+        card.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openCard();
+          }
+        });
+      });
+
+      closeModalBtn.addEventListener('click', closeProjectModal);
+      modalDoneBtn.addEventListener('click', closeProjectModal);
+      projectModal.addEventListener('click', (e) => {
+        if (e.target === projectModal) closeProjectModal();
+      });
+      projectModal.addEventListener('keydown', (event) => {
+        if (event.key !== 'Tab') return;
+        const focusableElements = projectModal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault();
+          firstElement.focus();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !projectModal.classList.contains('hidden')) {
+          closeProjectModal();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         8. CONTACT FORM & COPY EMAIL
+         ------------------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const contactEmailText = document.getElementById('contactEmailText');
+
+      copyEmailBtn.addEventListener('click', async () => {
+        const emailVal = contactEmailText.textContent.trim();
+        try {
+          if (!navigator.clipboard || !window.isSecureContext) {
+            throw new Error('Clipboard access is unavailable in this context.');
+          }
+          await navigator.clipboard.writeText(emailVal);
+          showToast(`Copied ${emailVal} to clipboard!`);
+        } catch (err) {
+          showToast(`Could not copy. Email: ${emailVal}`);
+        }
+      });
+
+      const contactForm = document.getElementById('contactForm');
+      const formConfirmation = document.getElementById('formConfirmation');
+      const confirmationSummary = document.getElementById('confirmationSummary');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const email = document.getElementById('senderEmail').value.trim();
+        const message = document.getElementById('senderMessage').value.trim();
+        const recipient = contactEmailText.textContent.trim();
+        const subject = `Portfolio inquiry from ${name}`;
+        const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+        confirmationSummary.textContent = `If your email app did not open, send your message to ${recipient}.`;
+        formConfirmation.classList.remove('hidden');
+        window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showToast('Opening your email app to send the message.');
+      });
+
+      /* -------------------------------------------------------------------
+         9. INITIALIZE ON WINDOW LOAD
+         ------------------------------------------------------------------- */
+      function initializePortfolio() {
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        loadSavedEdits();
+        resizeCanvas();
+        animateConstellation();
+      }
+
+      if (document.readyState === 'complete') {
+        initializePortfolio();
+      } else {
+        window.addEventListener('load', initializePortfolio, { once: true });
+      }
+    })();
+  </script>
+
+</body></html>
